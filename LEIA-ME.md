@@ -18,12 +18,22 @@ Quiz para celular que qualifica o lead, recebe os documentos e envia tudo ao pai
 | Variável | Para que serve |
 |---|---|
 | `DESTINO` | Endereço do painel que recebe os leads, terminado em `/envio`. Sem ela, o quiz abre, mas avisa que não conseguiu enviar |
-| `PIXEL_ID` | ID do Pixel da Meta |
+| `PIXEL_ID` | Só para trocar o Pixel da Meta. Padrão: 1913980406259027. Para desligar, escreva `nao` |
 | `LICENCIADO_NOME` e `LICENCIADO_ID` | Aparecem no rodapé |
-| `DESCONTO` | Desconto mínimo em %, só o número. Padrão: 10 |
+| `DESCONTO_MAXIMO` | Desconto da oferta em %, só o número. Padrão: 30 |
 
 ## Testar no computador
 Na pasta do projeto: `python -m http.server 8123` e abra http://localhost:8123
 
 ## Testar sem mexer nos números
 Abra o funil uma vez com `?teste` no fim do endereço. Aquele aparelho deixa de contar no gráfico do painel, mas o lead é enviado normalmente. Para voltar a contar, abra com `?contar`.
+
+## Eventos do Pixel da Meta
+| Evento | Quando acontece |
+|---|---|
+| `PageView` | Abriu o funil |
+| `QuizIniciado` | Tocou no botão da primeira página |
+| `Qualificado` | Conta a partir de R$ 130 e é o titular |
+| `DocumentosAnexados` | Anexou os três documentos |
+| `Lead` | **Conversão:** o painel recebeu os documentos e o WhatsApp |
+| `Desqualificado` | Conta menor que R$ 130 ou em outro nome |

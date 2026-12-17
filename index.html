@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Desconto na conta de luz em Fortaleza</title>
-<meta name="description" content="Veja quanto você pode economizar na conta de luz. Sem obra e sem placa solar.">
+<title>Até 30% de desconto ou mais na conta de luz</title>
+<meta name="description" content="Até 30% de desconto ou mais na conta de luz, todo mês. Sem obra, sem placa e sem pagar nada para obter.">
 <meta name="theme-color" content="#0A0D0D">
 <link rel="icon" href="img/icone.png">
 <link rel="preload" as="image" href="img/lampada.webp" fetchpriority="high">
@@ -52,14 +52,25 @@ h1,.sub{text-align:center}
 .abertura{padding-top:0}
 .foto{flex:1 1 0;max-height:min(112vw,540px);min-height:calc(var(--u)*140);margin:0 calc(var(--u)*-20);position:relative;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
-.abertura h1 em{display:block}
-.abertura h1{font-size:calc(var(--u)*32);margin-top:auto;padding-top:calc(var(--u)*6)}
-.abertura .botao{margin-bottom:auto}
-.abertura{padding-bottom:calc(var(--u)*16)}
-.ganhos{list-style:none;padding:0;width:fit-content;margin:calc(var(--u)*18) auto calc(var(--u)*24);display:grid;gap:calc(var(--u)*13)}
-.ganhos li{display:flex;align-items:center;gap:calc(var(--u)*11);font-size:calc(var(--u)*16.5);line-height:1.3}
+.abertura h1 em{display:block;font-size:calc(var(--u)*50);line-height:1.05;letter-spacing:-.045em;margin-bottom:calc(var(--u)*6)}
+.abertura h1{font-size:calc(var(--u)*23);white-space:nowrap;line-height:1.2;margin-top:auto;padding-top:calc(var(--u)*6)}
+.abertura .mini-texto{margin:calc(var(--u)*10) 0 auto}
+.abertura{padding-bottom:calc(var(--u)*4)}
+.ganhos{list-style:none;padding:0;width:fit-content;margin:calc(var(--u)*14) auto calc(var(--u)*18);display:grid;gap:calc(var(--u)*9)}
+.ganhos li{display:flex;align-items:center;white-space:nowrap;gap:calc(var(--u)*10);font-size:calc(var(--u)*16);line-height:1.3}
 .ganhos svg{flex:none;width:calc(var(--u)*21);height:calc(var(--u)*21);color:var(--verde)}
 .ganhos b{font-weight:700;color:var(--verde)}
+
+/* A conta caindo: hoje, com o desconto e zerada */
+.queda{margin-top:calc(var(--u)*14);border-radius:calc(var(--u)*18);background:var(--mata);border:2px solid var(--borda);overflow:hidden}
+.queda div{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*10);padding:calc(var(--u)*7) calc(var(--u)*16);white-space:nowrap}
+.queda dt{font-size:calc(var(--u)*15.5);font-weight:500}
+.queda dd{margin:0;font-weight:700;font-size:calc(var(--u)*23);line-height:1.2;letter-spacing:-.02em;color:var(--verde);font-variant-numeric:tabular-nums}
+.queda .hoje{color:var(--suave)}
+.queda .hoje dd{color:var(--erro);text-decoration:line-through;text-decoration-thickness:calc(var(--u)*2.5)}
+.queda .zero{background:var(--verde);color:var(--tinta)}
+.queda .zero dt{font-weight:700;font-size:calc(var(--u)*16);letter-spacing:-.015em}
+.queda .zero dd{color:var(--tinta);font-size:calc(var(--u)*30)}
 
 /* Perguntas */
 .opcoes{display:grid;gap:calc(var(--u)*14);margin-top:calc(var(--u)*26)}
@@ -125,8 +136,9 @@ h1,.sub{text-align:center}
 .etapas .agora::before{border-color:var(--verde);background:radial-gradient(var(--verde) 45%,var(--mata) 50%)}
 .etapas b{display:block;font-weight:600;font-size:calc(var(--u)*17);line-height:calc(var(--u)*24)}
 .etapas span{display:block;color:var(--suave);font-size:calc(var(--u)*14.5);line-height:1.4}
-.aprovou{background:var(--mata);font-size:calc(var(--u)*14.5);line-height:1.4;color:var(--suave)}
+.aprovou{text-wrap:balance;background:var(--mata);font-size:calc(var(--u)*14.5);line-height:1.4;color:var(--suave)}
 .aprovou b{color:var(--texto)}
+.aprovou .chamada{display:block;margin-bottom:calc(var(--u)*4);font-size:calc(var(--u)*18);font-weight:700;color:var(--verde)}
 footer{padding:0 calc(var(--u)*20) calc(var(--u)*10 + env(safe-area-inset-bottom));font-size:max(11px,calc(var(--u)*12));color:var(--suave);text-align:center}
 
 @media(min-aspect-ratio:53/100){
@@ -162,18 +174,24 @@ h1{font-size:calc(var(--u)*31)}
 <main>
   <section class="tela abertura" data-tela="inicio" tabindex="-1">
     <div class="foto"><img src="img/lampada.webp" alt="iGreen Energy" width="596" height="335" fetchpriority="high"></div>
-    <h1>Chega de pagar caro <em>na conta de luz</em></h1>
+    <h1><em>Corte até <span data-maximo>30</span>%</em> ou mais da sua conta de luz</h1>
+    <dl class="queda">
+      <div class="hoje"><dt>Exemplo de conta hoje</dt><dd>R$ 300</dd></div>
+      <div><dt>Com <span data-maximo>30</span>% de desconto</dt><dd id="com-desconto">R$ 210</dd></div>
+      <div class="zero"><dt>Indique e zere para sempre</dt><dd>R$ 0</dd></div>
+    </dl>
     <ul class="ganhos">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b><span data-desconto>10</span>% de desconto</b> ou mais, todo mês</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>R$ 20</b> por amigo que você indicar</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>+2%</b> por amigo, até zerar a energia</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Não paga nada</b> para obter</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>+2% de desconto</b> por amigo indicado</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Ganhe R$ 20</b> por amigo indicado</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Sem obra</b> e <b>sem pagar nada</b></span></li>
     </ul>
-    <button class="botao" data-ir="valor">Quero meu desconto</button>
+    <button class="botao" data-ir="valor"><span>Quero pagar menos já</span></button>
+    <p class="mini-texto">Exemplo. As taxas da Enel continuam.</p>
   </section>
 
   <section class="tela" data-tela="valor" data-prog="25" tabindex="-1" hidden>
     <h1>Quanto você paga de luz por mês?</h1>
+    <p class="sub">Veja quanto dinheiro você está perdendo.</p>
     <div class="opcoes">
       <button class="opcao" data-ir="valor-nao">Menos de R$ 130</button>
       <button class="opcao" data-ir="titular" data-min="130">R$ 130 a R$ 300</button>
@@ -205,8 +223,8 @@ h1{font-size:calc(var(--u)*31)}
   </section>
 
   <section class="tela" data-tela="docs" data-prog="75" tabindex="-1" hidden>
-    <h1>Economize <em id="economia"></em> ou mais por ano</h1>
-    <p class="sub">Estimativa com <span data-desconto>10</span>% de desconto. Envie foto ou PDF dos documentos.</p>
+    <h1>Pare de perder até <em id="economia"></em> por ano</h1>
+    <p class="sub">Com até <span data-maximo>30</span>% de desconto todo mês. Envie seus documentos e peça já o seu.</p>
     <p class="so-leitor" id="aviso-docs" role="alert"></p>
     <ul class="docs">
       <li><label class="doc" data-doc="conta"><input type="file" accept="image/*,application/pdf"><span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg></span><span><b>Conta de luz</b><small>Dos últimos 3 meses</small></span><em>Enviar</em></label></li>
@@ -214,18 +232,18 @@ h1{font-size:calc(var(--u)*31)}
       <li><label class="doc" data-doc="verso"><input type="file" accept="image/*,application/pdf"><span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9.500h18M7 14.500h6"/></svg></span><span><b>CNH/RG: verso</b><small>Nítido e sem cortes</small></span><em>Enviar</em></label></li>
     </ul>
     <div class="recado"><p class="mini-texto seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>É grátis: não pedimos senha, cartão nem Pix.</p></div>
-    <div class="acoes" style="padding-top:calc(var(--u)*4)"><button class="botao" id="docs-ok">Continuar</button></div>
+    <div class="acoes" style="padding-top:calc(var(--u)*4)"><button class="botao" id="docs-ok">Pedir meu desconto</button></div>
   </section>
 
   <section class="tela" data-tela="whats" data-prog="90" tabindex="-1" hidden>
-    <h1>Qual WhatsApp deve receber o resultado?</h1>
-    <p class="sub">Um licenciado da iGreen vai te responder por ele em até 24 horas.</p>
+    <h1>Última etapa: qual é o seu WhatsApp?</h1>
+    <p class="sub">Um licenciado da iGreen te responde em até 24 horas se você foi aprovado.</p>
     <form id="form" novalidate>
       <label class="campo">Número com DDD
         <input id="fone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(85) 9 0000-0000" aria-describedby="erro-fone">
       </label>
       <p class="erro" id="erro-fone" role="alert"></p>
-      <button class="botao" id="enviar">Enviar para análise</button>
+      <button class="botao" id="enviar">Quero minha aprovação</button>
       <p class="mini-texto">Ao enviar, você autoriza o uso dos seus dados e documentos para analisar seu cadastro na iGreen e falar com você no WhatsApp.</p>
     </form>
   </section>
@@ -239,9 +257,9 @@ h1{font-size:calc(var(--u)*31)}
     <ol class="etapas">
       <li class="feito"><div><b>Documentos recebidos</b><span>Está tudo certo com o envio</span></div></li>
       <li class="agora"><div><b>Em análise</b><span>Estamos conferindo sua conta de luz</span></div></li>
-      <li><div><b>Resultado no seu WhatsApp</b><span id="numero"></span><span id="limite"></span></div></li>
+      <li><div><b>Resultado no seu WhatsApp</b><span id="numero"></span></div></li>
     </ol>
-    <p class="aprovou"><b>Se for aprovada,</b> você recebe uma fatura menor da Enel e um boleto da iGreen com desconto.</p>
+    <p class="aprovou"><b class="chamada">Aprovou, sobra dinheiro!</b>Até <b id="anual"></b> por ano de desconto na luz e mais <b>R$ 20</b> por amigo indicado.</p>
   </section>
 </main>
 <footer id="rodape"></footer>
@@ -249,7 +267,7 @@ h1{font-size:calc(var(--u)*31)}
 <script src="config.js"></script>
 <script>
 (() => {
-  const C = { desconto: 10, destino: '', pixelId: '', licenciado: {}, ...window.FUNIL }, $ = s => document.querySelector(s), todas = [...document.querySelectorAll('[data-tela]')];
+  const C = { descontoMaximo: 30, destino: '', pixelId: '', licenciado: {}, ...window.FUNIL }, $ = s => document.querySelector(s), todas = [...document.querySelectorAll('[data-tela]')];
   const arquivos = {}, assinaturas = {}, avisos = {}, lendo = {}, MAX = 10 * 1024 * 1024, NITIDEZ_MIN = 14;
   let preso = ''; // tela final: análise ou desqualificado, sem volta
 
@@ -263,12 +281,6 @@ h1{font-size:calc(var(--u)*31)}
   };
   medir(); addEventListener('resize', medir); addEventListener('focusout', () => setTimeout(medir, 400));
 
-  // Pixel da Meta (só carrega com ID preenchido)
-  if (C.pixelId) {
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', C.pixelId); fbq('track', 'PageView');
-  }
-  const vistos = {};
   // Abrir o funil uma vez com ?teste no endereço faz este aparelho não entrar na contagem. ?contar desfaz.
   let teste = /[?&]teste\b/.test(location.search);
   try { if (/[?&]contar\b/.test(location.search)) localStorage.removeItem('teste'); else if (teste) localStorage.teste = 'sim'; else teste = localStorage.teste === 'sim'; } catch {}
@@ -283,12 +295,25 @@ h1{font-size:calc(var(--u)*31)}
       navigator.sendBeacon(C.destino.replace(/\/envio$/, '/passo'), id);
     } catch {}
   };
-  const evento = (nome, padrao) => { if (window.fbq && !vistos[nome]) { vistos[nome] = 1; fbq(padrao ? 'track' : 'trackCustom', nome); } };
+  // Pixel da Meta: só carrega com ID preenchido e nunca em aparelho de teste.
+  if (C.pixelId && !teste) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq.disablePushState = true; // as telas do quiz mudam o histórico; sem isso, cada uma contaria como uma visita
+    fbq('set', 'autoConfig', false, C.pixelId); // só os eventos abaixo, sem capturar cliques e textos da página
+    fbq('init', C.pixelId); fbq('track', 'PageView');
+  }
+  // Cada evento vale uma vez por visita, mesmo que a pessoa volte ou recarregue a página.
+  const evento = (nome, padrao, id) => {
+    if (teste || !window.fbq) return;
+    let feitos = [];
+    try { feitos = (sessionStorage.pixel || '').split(','); if (feitos.includes(nome)) return; sessionStorage.pixel = [...feitos, nome].join(','); } catch {}
+    fbq(padrao ? 'track' : 'trackCustom', nome, {}, id ? { eventID: id } : undefined);
+  };
 
   const L = C.licenciado || {};
   $('#rodape').textContent = L.nome ? `${L.nome}, licenciado autorizado iGreen Energy${L.id ? ' · ID ' + L.id : ''}` : 'Licenciado autorizado iGreen Energy';
-  const porAno = min => 'R$ ' + Math.floor(min * C.desconto / 100 * 12).toLocaleString('pt-BR');
-  document.querySelectorAll('[data-desconto]').forEach(e => e.textContent = C.desconto);
+  const porAno = min => 'R$ ' + Math.floor(min * C.descontoMaximo / 100 * 12).toLocaleString('pt-BR');
+  document.querySelectorAll('[data-maximo]').forEach(e => e.textContent = C.descontoMaximo);
   // Guarda o progresso nesta aba: o navegador do Instagram pode recarregar
   // a página quando a pessoa sai para baixar a conta no app da Enel.
   let memoria = {};
@@ -315,7 +340,8 @@ h1{font-size:calc(var(--u)*31)}
   function mostrarEconomia() {
     $('#economia').textContent = porAno(ler().min || 130);
   }
-  $('#compartilhar').href = 'https://wa.me/?text=' + encodeURIComponent('Veja se a sua conta de luz se qualifica para o desconto. O cadastro precisa ser feito pelo titular: ' + location.origin + location.pathname);
+  $('#com-desconto').textContent = 'R$ ' + Math.round(300 * (1 - C.descontoMaximo / 100));
+  $('#compartilhar').href = 'https://wa.me/?text=' + encodeURIComponent(`Dá para ter até ${C.descontoMaximo}% de desconto ou mais na conta de luz, todo mês, e não paga nada para obter. A conta está no seu nome, então é você que precisa pedir: ` + location.origin + location.pathname);
 
   function mostrar(id, foco = true) {
     todas.forEach(t => t.hidden = t.dataset.tela !== id);
@@ -470,7 +496,7 @@ h1{font-size:calc(var(--u)*31)}
   (async () => {
     const { fora, fim, tela } = ler();
     if (fora) return prender(fora);
-    if (fim) { $('#numero').textContent = fim.numero; $('#limite').textContent = fim.limite; return prender('analise'); }
+    if (fim) { $('#numero').textContent = fim.numero; $('#anual').textContent = fim.anual || porAno(130); return prender('analise'); }
     if (!tela) return apagar();
     for (const n of DOCS) {
       const g = await banco('readonly', s => s.get(n));
@@ -548,14 +574,14 @@ h1{font-size:calc(var(--u)*31)}
         Object.entries(arquivos).forEach(([n, f]) => dados.append(n, f, f.name));
         const r = await mandar(dados, corte.signal);
         if (!r.ok) throw { status: r.status, doc: (await r.json().catch(() => ({}))).documento };
-        evento('Lead', true);
+        evento('Lead', true, ler().envio); // a conversão das campanhas: documentos recebidos pelo painel
       } else if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
         throw 0;
       }
-      const lim = new Date(Date.now() + 864e5), fim = { numero: fone.value, limite: `Até amanhã, às ${lim.getHours()}h${String(lim.getMinutes()).padStart(2, '0')}` };
+      const fim = { numero: fone.value, anual: porAno(ler().min || 130) };
       apagar();
       guardar({ fim });
-      $('#numero').textContent = fim.numero; $('#limite').textContent = fim.limite;
+      $('#numero').textContent = fim.numero; $('#anual').textContent = fim.anual;
       prender('analise');
     } catch (e) {
       if (DOCS.includes(e.doc)) { // um documento não serviu: volta para a pessoa trocar só ele
@@ -567,7 +593,7 @@ h1{font-size:calc(var(--u)*31)}
       } else erro.textContent = e.status ? `O sistema não recebeu agora. Tente de novo em 1 minuto. (${e.status})` : 'Não conseguimos enviar. Confira sua internet e tente de novo.';
     }
     clearTimeout(relogio);
-    b.disabled = false; b.textContent = 'Enviar para análise';
+    b.disabled = false; b.textContent = 'Quero minha aprovação';
   });
 })();
 </script>
