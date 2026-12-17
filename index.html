@@ -181,12 +181,12 @@ h1{font-size:calc(var(--u)*31)}
       <div class="zero"><dt>Indique e zere para sempre</dt><dd>R$ 0</dd></div>
     </dl>
     <ul class="ganhos">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>+2% de desconto</b> por amigo indicado</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Ganhe R$ 20</b> por amigo indicado</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Lei 14.300:</b> energia limpa, sem placa</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>+2% e R$ 20</b> por amigo indicado</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Sem obra</b> e <b>sem pagar nada</b></span></li>
     </ul>
     <button class="botao" data-ir="valor"><span>Quero pagar menos já</span></button>
-    <p class="mini-texto">Exemplo. As taxas da Enel continuam.</p>
+    <p class="mini-texto">Exemplo com indicações. As taxas continuam.</p>
   </section>
 
   <section class="tela" data-tela="valor" data-prog="25" tabindex="-1" hidden>
@@ -224,7 +224,7 @@ h1{font-size:calc(var(--u)*31)}
 
   <section class="tela" data-tela="docs" data-prog="75" tabindex="-1" hidden>
     <h1>Pare de perder até <em id="economia"></em> por ano</h1>
-    <p class="sub">Com até <span data-maximo>30</span>% de desconto todo mês. Envie seus documentos e peça já o seu.</p>
+    <p class="sub">Até <span data-maximo>30</span>% todo mês, somando as indicações. Envie seus documentos e peça já o seu.</p>
     <p class="so-leitor" id="aviso-docs" role="alert"></p>
     <ul class="docs">
       <li><label class="doc" data-doc="conta"><input type="file" accept="image/*,application/pdf"><span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg></span><span><b>Conta de luz</b><small>Dos últimos 3 meses</small></span><em>Enviar</em></label></li>
@@ -259,7 +259,7 @@ h1{font-size:calc(var(--u)*31)}
       <li class="agora"><div><b>Em análise</b><span>Estamos conferindo sua conta de luz</span></div></li>
       <li><div><b>Resultado no seu WhatsApp</b><span id="numero"></span></div></li>
     </ol>
-    <p class="aprovou"><b class="chamada">Aprovou, sobra dinheiro!</b>Até <b id="anual"></b> por ano de desconto na luz e mais <b>R$ 20</b> por amigo indicado.</p>
+    <p class="aprovou"><b class="chamada">Fique de olho no WhatsApp!</b>A resposta da sua análise chega por lá. <b>Nunca pedimos senha, cartão nem Pix.</b></p>
   </section>
 </main>
 <footer id="rodape"></footer>
@@ -286,7 +286,7 @@ h1{font-size:calc(var(--u)*31)}
   try { if (/[?&]contar\b/.test(location.search)) localStorage.removeItem('teste'); else if (teste) localStorage.teste = 'sim'; else teste = localStorage.teste === 'sim'; } catch {}
   // Contagem anônima para o painel: só a tela em que a pessoa chegou, uma vez por dia em cada aparelho.
   const passo = id => {
-    if (teste || !C.destino || !['inicio', 'valor', 'docs', 'whats'].includes(id)) return;
+    if (teste || !C.destino || !['inicio', 'valor', 'titular', 'docs', 'whats', 'valor-nao', 'titular-nao'].includes(id)) return;
     try {
       const hoje = new Date().toLocaleDateString('sv-SE'), feitos = (localStorage.passos || '').split(',');
       if (feitos[0] !== hoje) feitos.splice(0, feitos.length, hoje);
@@ -496,7 +496,7 @@ h1{font-size:calc(var(--u)*31)}
   (async () => {
     const { fora, fim, tela } = ler();
     if (fora) return prender(fora);
-    if (fim) { $('#numero').textContent = fim.numero; $('#anual').textContent = fim.anual || porAno(130); return prender('analise'); }
+    if (fim) { $('#numero').textContent = fim.numero; return prender('analise'); }
     if (!tela) return apagar();
     for (const n of DOCS) {
       const g = await banco('readonly', s => s.get(n));
@@ -578,10 +578,10 @@ h1{font-size:calc(var(--u)*31)}
       } else if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
         throw 0;
       }
-      const fim = { numero: fone.value, anual: porAno(ler().min || 130) };
+      const fim = { numero: fone.value };
       apagar();
       guardar({ fim });
-      $('#numero').textContent = fim.numero; $('#anual').textContent = fim.anual;
+      $('#numero').textContent = fim.numero;
       prender('analise');
     } catch (e) {
       if (DOCS.includes(e.doc)) { // um documento não serviu: volta para a pessoa trocar só ele
