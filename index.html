@@ -390,7 +390,10 @@ h1{font-size:calc(var(--u)*31)}
     const aviso = Math.max(b.width, b.height) < 600 ? 'pequena' : media < 35 ? 'escura' : nitidez < NITIDEZ_MIN ? 'borrada' : '';
     const j = await new Promise(r => pintar(2000)[0].toBlob(r, 'image/jpeg', .85));
     if (b.close) b.close();
-    return { aviso, f: j && (j.size < f.size || !/jpe?g|png/.test(f.type)) ? new File([j], (f.name || 'foto').replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f };
+    // O tipo é lido do conteúdo: muita foto baixada da internet se chama .jpg, mas é de outro formato.
+    const ini = new Uint8Array(await f.slice(0, 4).arrayBuffer()), real = (ini[0] === 0xFF && ini[1] === 0xD8) || (ini[0] === 0x89 && ini[1] === 0x50);
+    if (!j && !real) return { erro: 'Não abriu. Tente outra foto.' };
+    return { aviso, f: j && (j.size < f.size || !real) ? new File([j], (f.name || 'foto').replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f };
   }
   async function conferirPdf(f) {
     const fim = await f.slice(-65536).text();
@@ -495,7 +498,7 @@ h1{font-size:calc(var(--u)*31)}
     if (d.length < 11) return 'Número incompleto. Digite o DDD e os 9 números do celular.';
     if (!DDDS.includes(d.slice(0, 2))) return 'Esse DDD não existe. Confira o número.';
     if (d[2] !== '9') return 'O celular precisa começar com 9 depois do DDD.';
-    if (new Set(n).size < 3 || '0123456789'.includes(n) || '9876543210'.includes(n)) return 'Esse número não parece real. Confira e digite de novo.';
+    if (new Set(n).size < 2 || '0123456789'.includes(n) || '9876543210'.includes(n)) return 'Esse número não parece real. Confira e digite de novo.';
     return '';
   };
   fone.addEventListener('input', () => {
@@ -509,6 +512,16 @@ h1{font-size:calc(var(--u)*31)}
     }
     $('#erro-fone').textContent = '';
   });
+  // Se a página ficou aberta enquanto o endereço do painel mudava, pega o novo e tenta outra vez.
+  async function mandar(dados, signal) {
+    const enviar = () => fetch(C.destino, { method: 'POST', body: dados, signal });
+    try { return await enviar(); } catch (e) {
+      const novo = /destino:\s*"([^"]+)"/.exec(await (await fetch('config.js', { cache: 'no-store', signal })).text());
+      if (!novo || novo[1] === C.destino) throw e;
+      C.destino = novo[1];
+      return enviar();
+    }
+  }
   $('#form').addEventListener('submit', async e => {
     e.preventDefault();
     const d = digitos(), erro = $('#erro-fone'), b = $('#enviar');
@@ -528,8 +541,8 @@ h1{font-size:calc(var(--u)*31)}
         dados.append('titular', 'sim');
         dados.append('avisos', DOCS.filter(n => avisos[n]).map(n => `${n}: ${avisos[n]}`).join(', '));
         Object.entries(arquivos).forEach(([n, f]) => dados.append(n, f, f.name));
-        const r = await fetch(C.destino, { method: 'POST', body: dados, signal: corte.signal });
-        if (!r.ok) throw 0;
+        const r = await mandar(dados, corte.signal);
+        if (!r.ok) throw { status: r.status, doc: (await r.json().catch(() => ({}))).documento };
         evento('Lead', true);
       } else if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
         throw 0;
@@ -539,7 +552,15 @@ h1{font-size:calc(var(--u)*31)}
       guardar({ fim });
       $('#numero').textContent = fim.numero; $('#limite').textContent = fim.limite;
       prender('analise');
-    } catch { erro.textContent = 'Não conseguimos enviar. Confira sua internet e tente de novo.'; }
+    } catch (e) {
+      if (DOCS.includes(e.doc)) { // um documento não serviu: volta para a pessoa trocar só ele
+        delete arquivos[e.doc]; delete assinaturas[e.doc];
+        const m = cartao(e.doc).querySelector('.mini'); m.style.backgroundImage = ''; m.textContent = '!';
+        banco('readwrite', s => s.delete(e.doc));
+        pintarCartao(e.doc, 'falha', 'Não abriu. Envie outro.');
+        history.back();
+      } else erro.textContent = e.status ? `O sistema não recebeu agora. Tente de novo em 1 minuto. (${e.status})` : 'Não conseguimos enviar. Confira sua internet e tente de novo.';
+    }
     clearTimeout(relogio);
     b.disabled = false; b.textContent = 'Enviar para análise';
   });
