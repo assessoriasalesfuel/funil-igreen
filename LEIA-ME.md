@@ -24,3 +24,6 @@ Quiz para celular que qualifica o lead, recebe os documentos e envia tudo ao pai
 
 ## Testar no computador
 Na pasta do projeto: `python -m http.server 8123` e abra http://localhost:8123
+
+## Testar sem mexer nos números
+Abra o funil uma vez com `?teste` no fim do endereço. Aquele aparelho deixa de contar no gráfico do painel, mas o lead é enviado normalmente. Para voltar a contar, abra com `?contar`.

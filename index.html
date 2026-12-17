@@ -269,13 +269,17 @@ h1{font-size:calc(var(--u)*31)}
     fbq('init', C.pixelId); fbq('track', 'PageView');
   }
   const vistos = {};
-  // Contagem anônima para o painel: só a tela em que a pessoa chegou, uma vez cada.
+  // Abrir o funil uma vez com ?teste no endereço faz este aparelho não entrar na contagem. ?contar desfaz.
+  let teste = /[?&]teste\b/.test(location.search);
+  try { if (/[?&]contar\b/.test(location.search)) localStorage.removeItem('teste'); else if (teste) localStorage.teste = 'sim'; else teste = localStorage.teste === 'sim'; } catch {}
+  // Contagem anônima para o painel: só a tela em que a pessoa chegou, uma vez por dia em cada aparelho.
   const passo = id => {
-    if (!C.destino || !['inicio', 'valor', 'docs', 'whats'].includes(id)) return;
+    if (teste || !C.destino || !['inicio', 'valor', 'docs', 'whats'].includes(id)) return;
     try {
-      const feitos = (sessionStorage.passos || '').split(',');
+      const hoje = new Date().toLocaleDateString('sv-SE'), feitos = (localStorage.passos || '').split(',');
+      if (feitos[0] !== hoje) feitos.splice(0, feitos.length, hoje);
       if (feitos.includes(id)) return;
-      sessionStorage.passos = [...feitos, id].join(',');
+      localStorage.passos = [...feitos, id].join(',');
       navigator.sendBeacon(C.destino.replace(/\/envio$/, '/passo'), id);
     } catch {}
   };
@@ -539,6 +543,7 @@ h1{font-size:calc(var(--u)*31)}
         dados.append('whatsapp', '55' + d);
         dados.append('valor_conta', ler().faixa || '');
         dados.append('titular', 'sim');
+        if (teste) dados.append('teste', 'sim');
         dados.append('avisos', DOCS.filter(n => avisos[n]).map(n => `${n}: ${avisos[n]}`).join(', '));
         Object.entries(arquivos).forEach(([n, f]) => dados.append(n, f, f.name));
         const r = await mandar(dados, corte.signal);
