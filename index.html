@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desconto na conta de luz em Fortaleza</title>
+<meta name="description" content="Veja quanto você pode economizar na conta de luz. Sem obra e sem placa solar.">
+<meta name="theme-color" content="#0A0D0D">
+<link rel="icon" href="img/icone.png">
+<link rel="preload" as="image" href="img/lampada.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* --u é 1px em um celular de 375x640. Tudo escala junto para caber sem rolar. */
+:root{--u:min(.26667vw,.15625vh,1.2px);--fundo:#0A0D0D;--mata:#10251A;--linha:#27543A;--botao:#16402A;--borda:#2F7F50;--verde:#58FF70;--tinta:#05200B;--texto:#F3F9F4;--suave:#B2C7B8;--erro:#FFB199}
+@supports(height:1dvh){:root{--u:min(.26667vw,.15625dvh,1.2px)}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:var(--fundo);color-scheme:dark;-webkit-text-size-adjust:100%}
+body{font:400 calc(var(--u)*16)/1.4 Lexend,system-ui,sans-serif;color:var(--texto);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;width:min(100%,480px);margin:auto}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tela:focus{outline:none}
+
+.topo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:calc(var(--u)*14);padding:calc(var(--u)*12) calc(var(--u)*20) 0}
+.topo img{mix-blend-mode:lighten}
+.topo img{height:calc(var(--u)*40);width:auto;display:block}
+.voltar{height:max(40px,calc(var(--u)*42));padding:0 calc(var(--u)*20);border:0;border-radius:99px;background:var(--verde);color:var(--tinta);font-weight:600}
+.barra{height:calc(var(--u)*6);border-radius:9px;background:var(--linha);overflow:hidden}
+.barra i{display:block;height:100%;background:var(--verde);transform-origin:left;transition:transform .3s ease-out}
+
+main{overflow-x:clip;flex:1;display:flex;flex-direction:column}
+.tela{flex:1;display:flex;flex-direction:column;padding:calc(var(--u)*22) calc(var(--u)*20) calc(var(--u)*8)}
+.tela:not(.abertura){animation:entra .22s ease-out}
+@keyframes entra{from{transform:translateX(18px);opacity:.4}}
+h1{font-weight:700;font-size:calc(var(--u)*29);line-height:1.16;letter-spacing:-.025em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--verde)}
+/* Topo e rodapé ficam fixos no mesmo lugar em toda tela; o conteúdo fica no centro */
+.tela:not(.abertura,.final){justify-content:center}
+h1,.sub{text-align:center}
+.sub{color:var(--suave);margin-top:calc(var(--u)*8);text-wrap:pretty}
+.acoes{padding-top:calc(var(--u)*14)}
+.botao{display:flex;align-items:center;justify-content:center;width:100%;min-height:calc(var(--u)*58);padding:0 calc(var(--u)*16);border:0;border-radius:calc(var(--u)*16);background:var(--verde);color:var(--tinta);font-weight:700;font-size:calc(var(--u)*19);text-align:center;text-decoration:none}
+.botao,.voltar{box-shadow:0 calc(var(--u)*4) 0 #1C8F35}
+.voltar{box-shadow:0 calc(var(--u)*3) 0 #1C8F35}
+.botao:active,.voltar:active{transform:translateY(calc(var(--u)*3));box-shadow:0 0 0 #1C8F35}
+.botao[disabled]{opacity:.65}
+.mini-texto{font-size:max(12px,calc(var(--u)*13));line-height:1.4;color:var(--suave);text-align:center}
+
+/* Abertura */
+.abertura{padding-top:0}
+.foto{flex:1 1 0;max-height:min(112vw,540px);min-height:calc(var(--u)*140);margin:0 calc(var(--u)*-20);position:relative;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.abertura h1 em{display:block}
+.abertura h1{font-size:calc(var(--u)*32);margin-top:auto;padding-top:calc(var(--u)*6)}
+.abertura .botao{margin-bottom:auto}
+.abertura{padding-bottom:calc(var(--u)*16)}
+.ganhos{list-style:none;padding:0;width:fit-content;margin:calc(var(--u)*18) auto calc(var(--u)*24);display:grid;gap:calc(var(--u)*13)}
+.ganhos li{display:flex;align-items:center;gap:calc(var(--u)*11);font-size:calc(var(--u)*16.5);line-height:1.3}
+.ganhos svg{flex:none;width:calc(var(--u)*21);height:calc(var(--u)*21);color:var(--verde)}
+.ganhos b{font-weight:700;color:var(--verde)}
+
+/* Perguntas */
+.opcoes{display:grid;gap:calc(var(--u)*14);margin-top:calc(var(--u)*26)}
+.opcao{min-height:calc(var(--u)*66);padding:calc(var(--u)*8) calc(var(--u)*16);border:2px solid var(--borda);border-radius:calc(var(--u)*18);background:var(--botao);color:var(--texto);box-shadow:0 calc(var(--u)*4) 0 var(--borda);text-align:center;font-weight:600;font-size:calc(var(--u)*20);line-height:1.2}
+.opcao:active,.opcao.marcada{background:var(--verde);border-color:var(--verde);color:var(--tinta);box-shadow:none;transform:translateY(calc(var(--u)*4))}
+
+/* Documentos */
+.docs{list-style:none;padding:0;margin-top:calc(var(--u)*18);display:grid;gap:calc(var(--u)*10)}
+.docs li{display:flex}
+.doc{flex:1;min-width:0;position:relative;display:grid;grid-template-columns:calc(var(--u)*58) 1fr auto;align-items:center;gap:calc(var(--u)*12);padding:calc(var(--u)*10) calc(var(--u)*12);border:2px dashed var(--borda);border-radius:calc(var(--u)*16);background:var(--mata);cursor:pointer}
+.doc:has(:focus-visible){outline:3px solid #fff;outline-offset:2px}
+.doc input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.doc.falha{border-color:var(--erro)}
+.doc.falha small{color:var(--erro)}
+.doc.lendo{border-style:solid}
+.doc.lendo em{background:var(--botao);color:var(--texto)}
+.doc.ok{border:2px solid var(--verde)}
+.mini{width:100%;height:calc(var(--u)*56);border-radius:calc(var(--u)*10);background:var(--fundo) center/cover;display:grid;place-items:center;color:var(--verde);font-weight:700}
+.mini svg{width:calc(var(--u)*32);height:calc(var(--u)*32)}
+.doc b{display:block;font-weight:600;font-size:calc(var(--u)*16.5);line-height:1.25}
+.doc small{display:block;font-size:max(12px,calc(var(--u)*13));line-height:1.35;color:var(--suave)}
+.nome{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:calc(var(--u)*150)}
+.doc em{font-style:normal;font-weight:600;font-size:calc(var(--u)*14);padding:calc(var(--u)*8) calc(var(--u)*12);border-radius:99px;background:var(--verde);color:var(--tinta)}
+.doc.ok em{background:none;color:var(--verde);padding-right:0}
+.recado{min-height:calc(var(--u)*38);margin-top:calc(var(--u)*6);display:flex;align-items:center;justify-content:center;gap:8px}
+.recado svg{flex:none;width:18px;height:18px;color:var(--verde)}
+.erro{color:var(--erro);font-size:max(13px,calc(var(--u)*14));line-height:1.35}
+.erro{text-align:center}
+.seguro{display:flex;align-items:center;gap:8px}
+.erro:empty{display:none}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* WhatsApp */
+.campo{display:block;text-align:center;margin-top:calc(var(--u)*22);font-weight:500}
+.campo input{text-align:center;display:block;width:100%;height:calc(var(--u)*66);margin-top:calc(var(--u)*8);padding:0 calc(var(--u)*20);border:2px solid var(--borda);border-radius:calc(var(--u)*16);background:var(--mata);font-size:max(18px,calc(var(--u)*23));font-weight:600;font-variant-numeric:tabular-nums}
+.campo input::placeholder{color:#8CA897;font-weight:400}
+.campo input:focus{outline:none;border-color:var(--verde)}
+#form .botao{margin-top:calc(var(--u)*16)}
+#form .mini-texto{margin-top:calc(var(--u)*12)}
+#erro-fone{text-align:center;margin-top:calc(var(--u)*8)}
+
+
+/* Fim */
+.final{padding-top:0;padding-bottom:calc(var(--u)*24)}
+.final h1{font-size:calc(var(--u)*36);margin-top:auto;padding-top:calc(var(--u)*10)}
+.final>:last-child{margin-bottom:auto}
+.final .sub{font-size:calc(var(--u)*18);margin-top:calc(var(--u)*12)}
+.final .botao{margin-top:calc(var(--u)*24)}
+.analise{gap:calc(var(--u)*14)}
+.prazo,.etapas,.aprovou{border-radius:calc(var(--u)*18);padding:calc(var(--u)*18)}
+.prazo,.aprovou{text-align:center}
+.prazo{background:var(--botao);border:2px solid var(--borda)}
+.prazo strong{display:block;font-weight:700;font-size:calc(var(--u)*38);line-height:1.05;letter-spacing:-.03em;color:var(--verde)}
+.prazo p{margin-top:calc(var(--u)*8);font-size:calc(var(--u)*17);line-height:1.35}
+.prazo b,.aprovou b{font-weight:600}
+.etapas{list-style:none;display:flex;flex-direction:column;background:var(--mata)}
+.etapas li{position:relative;padding:0 0 calc(var(--u)*18) calc(var(--u)*40)}
+.etapas li:last-child{padding-bottom:0}
+.etapas li::before{content:"";position:absolute;left:0;top:0;width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:50%;border:2px solid var(--borda);background:var(--mata);z-index:1}
+.etapas li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--u)*12 - 1px);top:calc(var(--u)*22);bottom:0;width:2px;background:var(--borda)}
+.etapas .feito::before{background:var(--verde);border-color:var(--verde)}
+.etapas .feito::after{background:var(--verde)!important}
+.etapas .agora::before{border-color:var(--verde);background:radial-gradient(var(--verde) 45%,var(--mata) 50%)}
+.etapas b{display:block;font-weight:600;font-size:calc(var(--u)*17);line-height:calc(var(--u)*24)}
+.etapas span{display:block;color:var(--suave);font-size:calc(var(--u)*14.5);line-height:1.4}
+.aprovou{background:var(--mata);font-size:calc(var(--u)*14.5);line-height:1.4;color:var(--suave)}
+.aprovou b{color:var(--texto)}
+footer{padding:0 calc(var(--u)*20) calc(var(--u)*10 + env(safe-area-inset-bottom));font-size:max(11px,calc(var(--u)*12));color:var(--suave);text-align:center}
+
+@media(min-aspect-ratio:53/100){
+[data-tela=docs],[data-tela=whats],.analise{padding-block:calc(var(--u)*14) calc(var(--u)*8)}
+.docs{gap:calc(var(--u)*7);margin-top:calc(var(--u)*9)}
+.doc{padding-block:calc(var(--u)*7)}
+.campo{margin-top:calc(var(--u)*14)}
+.analise{gap:calc(var(--u)*10)}
+.prazo,.etapas,.aprovou{padding:calc(var(--u)*14) calc(var(--u)*16)}
+.prazo strong{font-size:calc(var(--u)*34)}
+.prazo p{margin-top:calc(var(--u)*6);font-size:calc(var(--u)*16)}
+.etapas li:not(:last-child) span{display:none}
+}
+/* Celulares compridos: um pouco mais de respiro */
+@media(max-aspect-ratio:1/2){
+h1{font-size:calc(var(--u)*31)}
+.opcoes{margin-top:calc(var(--u)*32);gap:calc(var(--u)*16)}
+.opcao{min-height:calc(var(--u)*74);font-size:calc(var(--u)*21)}
+.docs{margin-top:calc(var(--u)*22);gap:calc(var(--u)*12)}
+.analise{gap:calc(var(--u)*18)}
+}
+@media(max-height:500px){[data-tela=docs] .sub{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topo" id="topo" hidden>
+  <button class="voltar" id="voltar">Voltar</button>
+  <div class="barra" id="barra" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+  <img src="img/g.webp" alt="iGreen" width="224" height="290">
+</header>
+
+<main>
+  <section class="tela abertura" data-tela="inicio" tabindex="-1">
+    <div class="foto"><img src="img/lampada.webp" alt="iGreen Energy" width="596" height="335" fetchpriority="high"></div>
+    <h1>Chega de pagar caro <em>na conta de luz</em></h1>
+    <ul class="ganhos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b><span data-desconto>10</span>% de desconto</b> ou mais, todo mês</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>R$ 20</b> por amigo que você indicar</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>+2%</b> por amigo, até zerar a energia</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Não paga nada</b> para obter</span></li>
+    </ul>
+    <button class="botao" data-ir="valor">Quero meu desconto</button>
+  </section>
+
+  <section class="tela" data-tela="valor" data-prog="25" tabindex="-1" hidden>
+    <h1>Quanto você paga de luz por mês?</h1>
+    <div class="opcoes">
+      <button class="opcao" data-ir="valor-nao">Menos de R$ 130</button>
+      <button class="opcao" data-ir="titular" data-min="130">R$ 130 a R$ 300</button>
+      <button class="opcao" data-ir="titular" data-min="300">R$ 301 a R$ 600</button>
+      <button class="opcao" data-ir="titular" data-min="600">Mais de R$ 600</button>
+    </div>
+  </section>
+
+  <section class="tela" data-tela="titular" data-prog="50" tabindex="-1" hidden>
+    <h1>A conta de luz está no seu nome?</h1>
+    <p class="sub">Só o titular pode pedir o desconto.</p>
+    <div class="opcoes">
+      <button class="opcao" data-ir="docs">Sim, está no meu nome</button>
+      <button class="opcao" data-ir="titular-nao">Não, está em outro nome</button>
+    </div>
+  </section>
+
+  <section class="tela final" data-tela="valor-nao" tabindex="-1" hidden>
+    <div class="foto"><img src="img/lampada.webp" alt="iGreen Energy" width="596" height="335"></div>
+    <h1>Sua conta não se qualifica para o desconto</h1>
+    <p class="sub">O desconto é só para contas a partir de R$ 130 por mês. Obrigado pelo interesse!</p>
+  </section>
+
+  <section class="tela final" data-tela="titular-nao" tabindex="-1" hidden>
+    <div class="foto"><img src="img/lampada.webp" alt="iGreen Energy" width="596" height="335"></div>
+    <h1>Só o titular pode pedir o desconto</h1>
+    <p class="sub">Mande o link para a pessoa que aparece na conta de luz.</p>
+    <a class="botao" id="compartilhar" target="_blank" rel="noopener">Enviar link ao titular</a>
+  </section>
+
+  <section class="tela" data-tela="docs" data-prog="75" tabindex="-1" hidden>
+    <h1>Economize <em id="economia"></em> ou mais por ano</h1>
+    <p class="sub">Estimativa com <span data-desconto>10</span>% de desconto. Envie foto ou PDF dos documentos.</p>
+    <p class="so-leitor" id="aviso-docs" role="alert"></p>
+    <ul class="docs">
+      <li><label class="doc" data-doc="conta"><input type="file" accept="image/*,application/pdf"><span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z"/></svg></span><span><b>Conta de luz</b><small>Dos últimos 3 meses</small></span><em>Enviar</em></label></li>
+      <li><label class="doc" data-doc="frente"><input type="file" accept="image/*,application/pdf"><span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.5-1.5 4.900-1.500 5.400 0M14 10h4M14 14h4"/></svg></span><span><b>CNH/RG: frente</b><small>Do titular da conta</small></span><em>Enviar</em></label></li>
+      <li><label class="doc" data-doc="verso"><input type="file" accept="image/*,application/pdf"><span class="mini" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9.500h18M7 14.500h6"/></svg></span><span><b>CNH/RG: verso</b><small>Nítido e sem cortes</small></span><em>Enviar</em></label></li>
+    </ul>
+    <div class="recado"><p class="mini-texto seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>É grátis: não pedimos senha, cartão nem Pix.</p></div>
+    <div class="acoes" style="padding-top:calc(var(--u)*4)"><button class="botao" id="docs-ok">Continuar</button></div>
+  </section>
+
+  <section class="tela" data-tela="whats" data-prog="90" tabindex="-1" hidden>
+    <h1>Qual WhatsApp deve receber o resultado?</h1>
+    <p class="sub">Um licenciado da iGreen vai te responder por ele em até 24 horas.</p>
+    <form id="form" novalidate>
+      <label class="campo">Número com DDD
+        <input id="fone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(85) 9 0000-0000" aria-describedby="erro-fone">
+      </label>
+      <p class="erro" id="erro-fone" role="alert"></p>
+      <button class="botao" id="enviar">Enviar para análise</button>
+      <p class="mini-texto">Ao enviar, você autoriza o uso dos seus dados e documentos para analisar seu cadastro na iGreen e falar com você no WhatsApp.</p>
+    </form>
+  </section>
+
+  <section class="tela analise" data-tela="analise" data-prog="100" tabindex="-1" hidden>
+    <h1>Seus documentos estão <em>em análise</em></h1>
+    <div class="prazo">
+      <strong>Até 24 horas</strong>
+      <p>Um <b>licenciado da iGreen</b> vai te chamar no WhatsApp para dizer se sua conta foi aprovada.</p>
+    </div>
+    <ol class="etapas">
+      <li class="feito"><div><b>Documentos recebidos</b><span>Está tudo certo com o envio</span></div></li>
+      <li class="agora"><div><b>Em análise</b><span>Estamos conferindo sua conta de luz</span></div></li>
+      <li><div><b>Resultado no seu WhatsApp</b><span id="numero"></span><span id="limite"></span></div></li>
+    </ol>
+    <p class="aprovou"><b>Se for aprovada,</b> você recebe uma fatura menor da Enel e um boleto da iGreen com desconto.</p>
+  </section>
+</main>
+<footer id="rodape"></footer>
+
+<script src="config.js"></script>
+<script>
+(() => {
+  const C = { desconto: 10, destino: '', pixelId: '', licenciado: {}, ...window.FUNIL }, $ = s => document.querySelector(s), todas = [...document.querySelectorAll('[data-tela]')];
+  const arquivos = {}, assinaturas = {}, avisos = {}, lendo = {}, MAX = 10 * 1024 * 1024, NITIDEZ_MIN = 14;
+  let preso = ''; // tela final: análise ou desqualificado, sem volta
+
+  // Trava a escala fora do teclado: sem isso, abrir o teclado encolheria a tela toda.
+  const medir = () => {
+    if (document.activeElement && document.activeElement.id === 'fone') return;
+    const w = innerWidth, h = innerHeight;
+    let u = Math.min(w * .0026667, h * .0015625, 1.2);
+    if (w > h && h < 500) u = Math.max(u, .9); // celular deitado: legível, com rolagem
+    document.documentElement.style.setProperty('--u', u + 'px');
+  };
+  medir(); addEventListener('resize', medir); addEventListener('focusout', () => setTimeout(medir, 400));
+
+  // Pixel da Meta (só carrega com ID preenchido)
+  if (C.pixelId) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', C.pixelId); fbq('track', 'PageView');
+  }
+  const vistos = {};
+  // Contagem anônima para o painel: só a tela em que a pessoa chegou, uma vez cada.
+  const passo = id => {
+    if (!C.destino || !['inicio', 'valor', 'docs', 'whats'].includes(id)) return;
+    try {
+      const feitos = (sessionStorage.passos || '').split(',');
+      if (feitos.includes(id)) return;
+      sessionStorage.passos = [...feitos, id].join(',');
+      navigator.sendBeacon(C.destino.replace(/\/envio$/, '/passo'), id);
+    } catch {}
+  };
+  const evento = (nome, padrao) => { if (window.fbq && !vistos[nome]) { vistos[nome] = 1; fbq(padrao ? 'track' : 'trackCustom', nome); } };
+
+  const L = C.licenciado || {};
+  $('#rodape').textContent = L.nome ? `${L.nome}, licenciado autorizado iGreen Energy${L.id ? ' · ID ' + L.id : ''}` : 'Licenciado autorizado iGreen Energy';
+  const porAno = min => 'R$ ' + Math.floor(min * C.desconto / 100 * 12).toLocaleString('pt-BR');
+  document.querySelectorAll('[data-desconto]').forEach(e => e.textContent = C.desconto);
+  // Guarda o progresso nesta aba: o navegador do Instagram pode recarregar
+  // a página quando a pessoa sai para baixar a conta no app da Enel.
+  let memoria = {};
+  try { memoria = JSON.parse(sessionStorage.quiz || '{}') || {}; } catch {}
+  const ler = () => memoria;
+  const guardar = o => { memoria = { ...memoria, ...o }; try { sessionStorage.quiz = JSON.stringify(memoria); } catch {} };
+  // Se o aparelho não deixar guardar (modo anônimo, pouco espaço), o quiz segue normalmente.
+  const banco = (modo, fn) => new Promise(ok => {
+    setTimeout(ok, 3000);
+    try {
+      const a = indexedDB.open('quiz', 1);
+      a.onupgradeneeded = () => a.result.createObjectStore('docs');
+      a.onerror = a.onblocked = () => ok();
+      a.onsuccess = () => {
+        try {
+          const t = a.result.transaction('docs', modo), q = fn(t.objectStore('docs'));
+          t.oncomplete = () => { a.result.close(); ok(q && q.result); };
+          t.onerror = t.onabort = () => { a.result.close(); ok(); };
+        } catch { a.result.close(); ok(); }
+      };
+    } catch { ok(); }
+  });
+  const apagar = () => { memoria = {}; try { sessionStorage.removeItem('quiz'); } catch {} return banco('readwrite', s => s.clear()); };
+  function mostrarEconomia() {
+    $('#economia').textContent = porAno(ler().min || 130);
+  }
+  $('#compartilhar').href = 'https://wa.me/?text=' + encodeURIComponent('Veja se a sua conta de luz se qualifica para o desconto. O cadastro precisa ser feito pelo titular: ' + location.origin + location.pathname);
+
+  function mostrar(id, foco = true) {
+    todas.forEach(t => t.hidden = t.dataset.tela !== id);
+    const t = todas.find(t => t.dataset.tela === id), p = t.dataset.prog;
+    $('#topo').hidden = !p;
+    $('#voltar').hidden = id === 'analise';
+    $('#topo').style.gridTemplateColumns = id === 'analise' ? '1fr auto' : '';
+    if (p) { $('#barra').setAttribute('aria-valuenow', p); $('#barra i').style.transform = `scaleX(${p / 100})`; }
+    scrollTo(0, 0);
+    if (foco) t.focus({ preventScroll: true });
+    passo(id);
+    if (id === 'valor') evento('QuizIniciado');
+    if (id === 'docs') { mostrarEconomia(); evento('Qualificado'); }
+    if (['valor', 'titular', 'docs', 'whats'].includes(id)) guardar({ tela: id });
+    if (id === 'whats') evento('DocumentosAnexados');
+  }
+  const ir = id => { history.pushState({ id }, ''); mostrar(id); };
+  history.replaceState({ id: 'inicio' }, '');
+  passo('inicio');
+  addEventListener('popstate', e => mostrar(preso || (e.state && e.state.id) || 'inicio'));
+  const prender = id => { preso = id; history.replaceState({ id }, ''); mostrar(id); };
+  let ocupado = false; // ignora toques repetidos enquanto a tela troca
+  const travar = ms => { ocupado = true; setTimeout(() => ocupado = false, ms); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-ir]'), voltar = e.target.closest('#voltar');
+    if ((!b && !voltar) || ocupado) return;
+    travar(350);
+    if (voltar) return history.back();
+    if (b.dataset.min) guardar({ min: +b.dataset.min, faixa: b.textContent.trim() });
+    const id = b.dataset.ir, seguir = () => {
+      b.classList.remove('marcada');
+      if (id.endsWith('-nao')) { guardar({ fora: id }); evento('Desqualificado'); prender(id); } else ir(id);
+    };
+    if (b.classList.contains('opcao')) { b.classList.add('marcada'); setTimeout(seguir, 140); } else seguir();
+  });
+
+  // Documentos
+  const abrirFoto = async f => {
+    try { return await createImageBitmap(f); } catch {}
+    const url = URL.createObjectURL(f); // aparelhos antigos ou foto grande demais
+    try {
+      const i = new Image(); i.src = url;
+      await new Promise((ok, nao) => { i.onload = ok; i.onerror = nao; });
+      return { fonte: i, width: i.naturalWidth, height: i.naturalHeight };
+    } finally { setTimeout(() => URL.revokeObjectURL(url), 30000); }
+  };
+  // Só recusa o que não serve de jeito nenhum. Foto de qualidade duvidosa passa sem
+  // dizer nada ao lead; a observação segue só no envio, para o licenciado.
+  async function conferirFoto(f) {
+    let b;
+    try { b = await abrirFoto(f); } catch {
+      // HEIC (Samsung e iPhone) é foto válida, mas nem todo navegador consegue abrir.
+      const inicio = await f.slice(0, 32).text();
+      if (/ftyp(hei|hev|mif|msf)/.test(inicio) && f.size > 50000) return { f };
+      return { erro: f.type.startsWith('image/') ? 'Não abriu. Tente outra foto.' : 'Não serve. Envie foto ou PDF.' };
+    }
+    if (Math.max(b.width, b.height) < 200) return { erro: 'Imagem pequena demais. Envie outra.' };
+    const pintar = lado => {
+      const k = Math.min(1, lado / Math.max(b.width, b.height)), c = document.createElement('canvas');
+      c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(b.fonte || b, 0, 0, c.width, c.height);
+      return [c, x];
+    };
+    const [a, x] = pintar(800), w = a.width, h = a.height, px = x.getImageData(0, 0, w, h).data, g = new Float32Array(w * h);
+    let soma = 0, quad = 0;
+    for (let i = 0; i < g.length; i++) { const v = g[i] = .299 * px[i * 4] + .587 * px[i * 4 + 1] + .114 * px[i * 4 + 2]; soma += v; quad += v * v; }
+    const media = soma / g.length, contraste = Math.sqrt(Math.max(0, quad / g.length - media * media));
+    // Nitidez: força das bordas nos 2% de pontos mais marcados da foto
+    const hist = new Uint32Array(1021);
+    for (let y = 1; y < h - 1; y++) for (let k = 1; k < w - 1; k++) { const i = y * w + k; hist[Math.min(1020, Math.abs(4 * g[i] - g[i - 1] - g[i + 1] - g[i - w] - g[i + w]) | 0)]++; }
+    let resto = w * h * .02, nitidez = 1020;
+    while (nitidez > 0 && (resto -= hist[nitidez]) > 0) nitidez--;
+    if (contraste < 4) return { erro: 'A foto saiu vazia. Tire outra.' };
+    const aviso = Math.max(b.width, b.height) < 600 ? 'pequena' : media < 35 ? 'escura' : nitidez < NITIDEZ_MIN ? 'borrada' : '';
+    const j = await new Promise(r => pintar(2000)[0].toBlob(r, 'image/jpeg', .85));
+    if (b.close) b.close();
+    return { aviso, f: j && (j.size < f.size || !/jpe?g|png/.test(f.type)) ? new File([j], (f.name || 'foto').replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : f };
+  }
+  async function conferirPdf(f) {
+    const fim = await f.slice(-65536).text();
+    if (f.size < 1000 || !fim.includes('%%EOF')) return { erro: 'PDF com defeito. Baixe de novo.' };
+    return { f: /\.pdf$/i.test(f.name) && f.type === 'application/pdf' ? f : new File([f], (f.name || 'documento').replace(/\.pdf$/i, '') + '.pdf', { type: 'application/pdf' }) };
+  }
+  const assinatura = async f => {
+    try { return [...new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer()))].join(); }
+    catch { return f.name + f.size + f.lastModified; }
+  };
+  async function conferir(nome, f) {
+    if (!f.size) return { erro: 'Arquivo vazio. Escolha outro.' };
+    if (f.size > 60 * 1024 * 1024) return { erro: 'Arquivo muito grande. Envie outro.' };
+    const pdf = (await f.slice(0, 1024).text()).includes('%PDF'), sig = await assinatura(f);
+    const r = pdf ? await conferirPdf(f) : await conferirFoto(f);
+    if (r.erro) return r;
+    if (r.f.size > MAX) return { erro: 'Passa de 10 MB. Envie outro.' };
+    // Frente e verso podem vir na mesma foto ou no mesmo PDF. Já a conta não pode ser igual ao documento.
+    const igual = Object.keys(assinaturas).find(n => n !== nome && assinaturas[n] === sig);
+    if (igual && (nome === 'conta' || igual === 'conta')) return { erro: 'Arquivo repetido. Escolha outro.' };
+    return { f: r.f, sig, pdf, aviso: r.aviso || '' };
+  }
+  const cartao = nome => $(`[data-doc=${nome}]`);
+  // Cada cartão mostra o próprio estado: vazio, conferindo, anexado ou com aviso.
+  function pintarCartao(nome, estado, texto) {
+    const d = cartao(nome), t = d.querySelector('small');
+    d.classList.toggle('lendo', estado === 'lendo');
+    d.classList.toggle('falha', estado === 'falha');
+    d.classList.toggle('ok', !!arquivos[nome] && estado !== 'lendo');
+    d.setAttribute('aria-busy', estado === 'lendo');
+    t.textContent = texto;
+    t.classList.toggle('nome', estado === 'ok');
+    d.querySelector('em').textContent = estado === 'lendo' ? 'Aguarde' : arquivos[nome] ? 'Trocar' : 'Enviar';
+    if (estado === 'falha') $('#aviso-docs').textContent = d.querySelector('b').textContent + ': ' + texto;
+  }
+  function anexar(nome, f, sig, pdf, aviso) {
+    arquivos[nome] = f; assinaturas[nome] = sig; avisos[nome] = aviso || '';
+    const m = cartao(nome).querySelector('.mini');
+    if (m.dataset.url) URL.revokeObjectURL(m.dataset.url);
+    m.dataset.url = ''; m.style.backgroundImage = '';
+    m.textContent = pdf ? 'PDF' : 'OK';
+    if (!pdf) {
+      const url = m.dataset.url = URL.createObjectURL(f), i = new Image();
+      i.onload = () => { if (m.dataset.url === url) { m.textContent = ''; m.style.backgroundImage = `url(${url})`; } };
+      i.src = url;
+    }
+    pintarCartao(nome, 'ok', pdf ? f.name : 'Foto anexada');
+  }
+  document.querySelectorAll('.doc').forEach(d => {
+    const nome = d.dataset.doc, input = d.querySelector('input');
+    input.addEventListener('change', async () => {
+      const f = input.files[0];
+      if (!f) return; // a pessoa fechou a galeria sem escolher
+      const vez = lendo[nome] = {}; // se ela escolher outro arquivo, vale o último
+      pintarCartao(nome, 'lendo', 'Conferindo o arquivo');
+      let r;
+      try {
+        r = await Promise.race([conferir(nome, f), new Promise(ok => setTimeout(ok, 25000, { erro: 'Demorou demais. Tente de novo.' }))]);
+      } catch { r = { erro: 'Não deu para abrir. Tente outro.' }; }
+      if (lendo[nome] !== vez) return;
+      delete lendo[nome];
+      input.value = '';
+      if (r.erro) return pintarCartao(nome, 'falha', r.erro);
+      anexar(nome, r.f, r.sig, r.pdf, r.aviso);
+      banco('readwrite', s => s.put({ f: r.f, sig: r.sig, aviso: r.aviso }, nome));
+    });
+  });
+  const DOCS = ['conta', 'frente', 'verso'];
+  // Volta para onde a pessoa parou se a página recarregar.
+  (async () => {
+    const { fora, fim, tela } = ler();
+    if (fora) return prender(fora);
+    if (fim) { $('#numero').textContent = fim.numero; $('#limite').textContent = fim.limite; return prender('analise'); }
+    if (!tela) return apagar();
+    for (const n of DOCS) {
+      const g = await banco('readonly', s => s.get(n));
+      if (g && g.f && !arquivos[n] && !lendo[n]) anexar(n, g.f, g.sig, g.f.type === 'application/pdf', g.aviso);
+    }
+    if (preso || todas.find(t => !t.hidden).dataset.tela !== 'inicio') return;
+    const ordem = ['valor', 'titular', 'docs', 'whats'], alvo = tela === 'whats' && DOCS.some(n => !arquivos[n]) ? 'docs' : tela;
+    for (const id of ordem.slice(0, ordem.indexOf(alvo) + 1)) history.pushState({ id }, '');
+    mostrar(alvo);
+  })();
+  // Marca nos cartões o que falta. Devolve true quando está tudo certo.
+  function docsProntos() {
+    const faltam = DOCS.filter(n => !arquivos[n] && !lendo[n]);
+    faltam.forEach(n => { if (!cartao(n).classList.contains('falha')) pintarCartao(n, 'falha', 'Falta enviar'); });
+    return !faltam.length && !Object.keys(lendo).length;
+  }
+  $('#docs-ok').addEventListener('click', () => { if (docsProntos() && !ocupado) { travar(350); ir('whats'); } });
+
+  // WhatsApp e envio
+  const fone = $('#fone');
+  const digitos = () => {
+    let d = fone.value.replace(/\D/g, '').replace(/^0+/, '');
+    if (d.startsWith('55') && (d.length >= 13 || (d.length === 12 && d[2] !== '9'))) d = d.slice(2);
+    return d.slice(0, 11);
+  };
+  const DDDS = '11 12 13 14 15 16 17 18 19 21 22 24 27 28 31 32 33 34 35 37 38 41 42 43 44 45 46 47 48 49 51 53 54 55 61 62 63 64 65 66 67 68 69 71 73 74 75 77 79 81 82 83 84 85 86 87 88 89 91 92 93 94 95 96 97 98 99'.split(' ');
+  const foneInvalido = d => {
+    const n = d.slice(3);
+    if (d.length < 11) return 'Número incompleto. Digite o DDD e os 9 números do celular.';
+    if (!DDDS.includes(d.slice(0, 2))) return 'Esse DDD não existe. Confira o número.';
+    if (d[2] !== '9') return 'O celular precisa começar com 9 depois do DDD.';
+    if (new Set(n).size < 3 || '0123456789'.includes(n) || '9876543210'.includes(n)) return 'Esse número não parece real. Confira e digite de novo.';
+    return '';
+  };
+  fone.addEventListener('input', () => {
+    const antes = fone.value.slice(0, fone.selectionStart).replace(/\D/g, '').length, noFim = fone.selectionStart === fone.value.length;
+    const d = digitos();
+    fone.value = d.length < 3 ? d : `(${d.slice(0, 2)}) ${d[2]}` + (d.length > 3 ? ' ' + d.slice(3, 7) : '') + (d.length > 7 ? '-' + d.slice(7) : '');
+    if (!noFim) { // corrigindo um número no meio: o cursor fica onde estava
+      let i = 0, n = 0;
+      while (i < fone.value.length && n < antes) if (/\d/.test(fone.value[i++])) n++;
+      fone.setSelectionRange(i, i);
+    }
+    $('#erro-fone').textContent = '';
+  });
+  $('#form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = digitos(), erro = $('#erro-fone'), b = $('#enviar');
+    if (b.disabled) return;
+    if (!docsProntos()) return history.back();
+    const invalido = foneInvalido(d);
+    if (invalido) { erro.textContent = invalido; return fone.focus(); }
+    erro.textContent = ''; b.disabled = true; b.textContent = 'Enviando...';
+    if (!ler().envio) guardar({ envio: Date.now().toString(36) + Math.random().toString(36).slice(2, 8) });
+    const corte = new AbortController(), relogio = setTimeout(() => corte.abort(), 120000);
+    try {
+      if (C.destino) {
+        const dados = new FormData();
+        dados.append('envio', ler().envio); // igual nas novas tentativas, para não duplicar o lead
+        dados.append('whatsapp', '55' + d);
+        dados.append('valor_conta', ler().faixa || '');
+        dados.append('titular', 'sim');
+        dados.append('avisos', DOCS.filter(n => avisos[n]).map(n => `${n}: ${avisos[n]}`).join(', '));
+        Object.entries(arquivos).forEach(([n, f]) => dados.append(n, f, f.name));
+        const r = await fetch(C.destino, { method: 'POST', body: dados, signal: corte.signal });
+        if (!r.ok) throw 0;
+        evento('Lead', true);
+      } else if (!/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+        throw 0;
+      }
+      const lim = new Date(Date.now() + 864e5), fim = { numero: fone.value, limite: `Até amanhã, às ${lim.getHours()}h${String(lim.getMinutes()).padStart(2, '0')}` };
+      apagar();
+      guardar({ fim });
+      $('#numero').textContent = fim.numero; $('#limite').textContent = fim.limite;
+      prender('analise');
+    } catch { erro.textContent = 'Não conseguimos enviar. Confira sua internet e tente de novo.'; }
+    clearTimeout(relogio);
+    b.disabled = false; b.textContent = 'Enviar para análise';
+  });
+})();
+</script>
+</body>
+</html>
